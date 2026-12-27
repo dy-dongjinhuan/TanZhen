@@ -48,3 +48,50 @@ PORT=26561 bun run server.ts
 ## 许可证
 
 MIT。指纹检测核心与参考数据来自 Ikaleio/dubias，遵循其许可证。
+
+---
+
+## 上游项目 Dubias 说明（引自 Ikaleio/dubias）
+
+> 以下内容引自上游项目 [Ikaleio/dubias](https://github.com/Ikaleio/dubias) 的 README，探真的检测核心来自该项目。
+
+**用几百个整数，给 API 背后的语言模型做指纹鉴定。**
+
+API 服务商可能宣传一个模型，实际把请求路由到另一个。Dubias 让模型列出约 300 个 1 到 355 的整数，随便想到什么写什么。即使被要求随机选择，每个模型也会偏爱某些数字、区间和尾数。Dubias 把这种模式与参考库中的指纹比对，给出最接近的排名。
+
+- **Web、CLI 与 SDK** — 把回答粘贴到 [Web 检测器](https://lm.ikale.io)，或让它直接查询 API。`fpd` CLI 支持实时进度、多轮检测和 JSON 输出。SDK 可用 TypeScript、Rust、Go、Python 以与 CLI 相同的评分方法对回答评分或查询 API。
+- **API 支持** — 支持 OpenAI Responses、Chat Completions 与 Anthropic Messages，默认 SSE 流式。
+- **参考库** — 可在网站浏览和导出 GPT、Claude、Gemini、Grok、Qwen、DeepSeek 等模型家族的样本。
+- **可选分词器探测** — 在 Web API 设置开启「分词器探测」或 CLI 传 `--tokenizer`。Dubias 发送约 12 个额外短请求，用 `usage` 中的 token 数检查分词器是否与所称模型一致。探测默认关闭；排名与置信度与探测无关，不等待它即可显示。许多模型共享同一分词器。
+- **Web 连接** — 公开 API 请求默认经站点代理；自动模式先直连，CORS 拦截时回退代理；也可选择直连或自部署 Cloudflare Worker。
+- **参考数据** — `fpd sample` 收集回答，`fpd enroll` 加入库，`fpd retrain` 离线重训检测器。收集历史包含失败与被取代的尝试。
+
+> **重要：Dubias 只对参考库中的模型排名。** 如果实际模型不在库中，另一个模型仍可能排第一。分数和置信度都不能证明是哪个模型回答的。用相同设置多测几轮，并结合其他证据判断。使用前请读[免责声明](https://lm.ikale.io/docs/en/disclaimer)。
+
+### 快速开始（上游）
+
+网站：打开 [lm.ikale.io](https://lm.ikale.io) 选择手动或 API 模式。每条回答至少 80 个有效整数且达到要求数量的 55%（如要求 300 个至少 165 个）。1–2 条有效回答可看排名，置信度需要 3 条。API 模式开启分词器探测时单独显示其结果。
+
+命令行：
+
+```sh
+# Node.js 22+
+npx lmfpd@latest -b https://api.example.com/v1 -k sk-xxx -m gpt-6-astra
+# Bun 1.5.0+
+bunx --bun lmfpd@latest -b https://api.example.com/v1 -k sk-xxx -m gpt-6-astra
+# 本地 Codex CLI，无需 API Key
+npx lmfpd@latest --codex-cli -m gpt-6.2-sol -e low
+```
+
+SDK：
+
+```sh
+npm install lmfpd-sdk    # TypeScript
+cargo add lmfpd          # Rust
+go get github.com/Ikaleio/dubias/sdk/go@latest  # Go 1.23+
+pip install lmfpd        # Python 3.10+
+```
+
+文档：[完整文档](https://lm.ikale.io/docs/en) — 网站、命令行、SDK、原理、部署、参考、开发。
+
+致谢：感谢 [xqy2006/ModelTrace](https://github.com/xqy2006/ModelTrace) 的算法思路与部分原始数据。
