@@ -1,0 +1,13 @@
+{
+  "description": "Custom tech WebUI + backend for the Dubias model fingerprint detector",
+  "name": "dubias-neo",
+  "private": true,
+  "scripts": {
+    "start": "bun run server.ts"
+  },
+  "type": "module",
+  "version": "0.1.0",
+  "dependencies": {
+    "opentype.js": "^2.0.2"
+  }
+}

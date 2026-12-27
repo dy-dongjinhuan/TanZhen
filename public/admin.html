@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>探真 · 管理员预览</title>
+<style>
+body{background:#050505;color:#fff;font-family:system-ui,sans-serif;margin:0;padding:28px}
+h1{font-size:26px}h2{margin-top:36px;font-size:19px;color:#a3a3a3}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:18px;text-align:center;backdrop-filter:blur(16px)}
+.card img{width:72px;height:72px;image-rendering:pixelated}
+.card .name{margin-top:10px;font-weight:700}.card .fam{color:#a3a3a3;font-size:13px;margin-top:3px}
+button{margin-top:12px;background:#fff;color:#000;border:0;border-radius:999px;padding:8px 16px;cursor:pointer;font-weight:700}
+.stage{height:180px;display:grid;place-items:center;background:rgba(255,255,255,.04);border-radius:14px;margin-top:10px}
+.stage svg{width:140px;height:140px}
+.mock{background:rgba(30,32,38,.5);border:1px solid rgba(255,255,255,.18);border-radius:24px;padding:24px;max-width:760px}
+.row{display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.row img{width:36px;height:36px;image-rendering:pixelated}.row .pc{margin-left:auto;font-weight:700}
+</style></head><body>
+<h1>探真 · 管理员预览</h1>
+<p style="color:#a3a3a3">不用消耗额度，预览全部家族像素 logo、加载动画和结果卡片样子。</p>
+<h2>全部家族</h2><div class="grid" id="grid"></div>
+<h2>结果卡片预览（模拟数据）</h2><div class="mock" id="mock"></div>
+<script src="/brand-logos.js?v=202612270253"></script>
+<script>
+const fams=Object.keys(window.PIXEL_LOGOS||{}).filter(f=>f!=='unknown');
+const grid=document.getElementById('grid');
+fams.forEach(f=>{
+  const card=document.createElement('div');card.className='card';
+  card.innerHTML=`<img src="${window.PIXEL_LOGOS[f]}"><div class="name">${f}</div><div class="fam">像素 logo</div><div class="stage" id="stage-${f}"></div><button>播放加载动画</button>`;
+  card.querySelector('button').onclick=()=>{
+    const stage=card.querySelector('.stage');
+    const inner=(window.BRAND_LOGOS||{})[f]||'';
+    stage.innerHTML=`<svg viewBox="0 0 24 24">${inner}</svg>`;
+    const shapes=[...stage.querySelectorAll('path,circle,rect,polygon,polyline,line')];
+    let delay=1000;
+    shapes.forEach(s=>{
+      try{
+        const len=s.getTotalLength();
+        s.style.fill='none';s.style.stroke='#fff';s.style.strokeWidth='0.7';
+        s.style.strokeDasharray=len+' '+len;s.style.strokeDashoffset=len;
+        s.animate([{strokeDashoffset:len},{strokeDashoffset:0}],{duration:2000,delay,fill:'forwards',easing:'linear'});
+        s.animate([{strokeDashoffset:0},{strokeDashoffset:len}],{duration:2000,delay:delay+3000,fill:'forwards',easing:'linear'});
+      }catch(e){}
+    });
+  };
+  grid.appendChild(card);
+});
+const mock=document.getElementById('mock');
+mock.innerHTML=fams.slice(0,8).map((f,i)=>`<div class="row"><span>${i+1}</span><img src="${window.PIXEL_LOGOS[f]}"><span>${f} 示例模型</span><span class="pc">${i===0?'99.9%':'0%'}</span></div>`).join('');
+</script></body></html>
