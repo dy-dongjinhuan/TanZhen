@@ -77,16 +77,32 @@
 - 基于开源项目 [Ikaleio/dubias](https://github.com/Ikaleio/dubias) 的指纹检测核心，WebUI 为重新编写（黑底细雾、毛玻璃、像素字体、一页不滚动）。
 - 结果为概率排名，置信度是参考库内的闭集相对概率，不构成模型身份证明。建议多测几轮看结果是否一致。
 
-## 自行部署
+## 本地自部署
 
-需要 [Bun](https://bun.sh)，并将上游 dubias 的 `shared/` 与 `data/` 放在本仓库同级目录：
+需要 [Bun](https://bun.sh) 和 git。检测引擎与参考库来自上游 [Ikaleio/dubias](https://github.com/Ikaleio/dubias)，需克隆到本仓库**同级目录**（`../dubias`），参考库数据随上游仓库一并下载：
 
 ```bash
-bun install
-PORT=26561 bun run server.ts
+git clone https://github.com/dy-dongjinhuan/TanZhen.git
+cd TanZhen
+sh setup.sh        # 自动克隆上游 dubias 到同级目录并 bun install
+PORT=8787 bun run server.ts
 ```
 
-可选环境变量：`HOST`、`DUBIAS_DATA_DIR`。机器人验证需在服务器放置 Turnstile Secret 文件（见 server.ts），不放置则自动关闭验证。
+打开 http://localhost:8787 即可。目录结构：
+
+```
+你的目录/
+├── TanZhen/     # 本仓库
+└── dubias/      # 上游（setup.sh 自动克隆，含 shared/ 引擎与 data/ 参考库）
+```
+
+环境变量：`PORT`（默认 8787）、`HOST`（默认 0.0.0.0）、`DUBIAS_DATA_DIR`（参考库目录，默认 `../dubias/data`）。
+
+更新参考库：`git -C ../dubias pull` 后重启服务。
+
+可选机器人验证（Cloudflare Turnstile）：在 Cloudflare 建 Turnstile widget，把 Secret Key 写入本目录 `turnstile-secret.txt`（或用环境变量 `TURNSTILE_SECRET_FILE` 指定路径），并把 `server.ts` 里的 `TURNSTILE_SITE_KEY` 换成你自己的 Site Key。不放置 Secret 文件则自动关闭验证，本地自用可跳过。
+
+注：`public/logo.png` 与 `public/pixel.woff2` 为二进制文件，如仓库中缺失，页面 logo 与像素字体会回退为默认样式，功能不受影响。
 
 ## 许可证
 

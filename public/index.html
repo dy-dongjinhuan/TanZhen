@@ -106,7 +106,7 @@ input:focus,textarea:focus{border-color:#f5f5f5;box-shadow:0 0 0 3px rgba(255,25
 .hero-logo canvas.pxlogo{width:80px;height:80px;image-rendering:pixelated}
 .hero-info{min-width:220px;flex:1}
 .hero-info .fam{font-size:12.5px;font-weight:600;color:var(--accent);letter-spacing:.08em}
-.hero-info .name{font-size:32px;font-weight:700;letter-spacing:-.02em;margin:6px 0 8px;word-break:break-all}
+.hero-info .name{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:32px;font-weight:700;letter-spacing:-.02em;margin:6px 0 8px;word-break:break-all}
 .hero-info .ev{color:var(--muted);font-size:14px;line-height:1.65}
 .conf{text-align:center;flex:none}
 .conf .ring{width:104px;height:104px;position:relative;margin:0 auto}
@@ -139,7 +139,7 @@ footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);color:v
 
 @font-face{font-family:"FusionPixel";src:url("/pixel.woff2") format("woff2");font-display:swap}
 body{font-family:"FusionPixel",var(--sans)}
-h1,.hero-copy h2,.panel h2,.empty h3,.hero-info .name{font-family:"FusionPixel",var(--sans);letter-spacing:.02em}
+h1,.hero-copy h2,.panel h2,.empty h3,.hero-info .name{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:"FusionPixel",var(--sans);letter-spacing:.02em}
 .hero-copy h2{font-size:21px;line-height:1.4}
 button,label,.tabs button,.seg button,.go,.ghost,.fetch-btn,.copy,.dd-btn{font-family:"FusionPixel",var(--sans)}
 
@@ -320,7 +320,7 @@ textarea{resize:none}
 .grid>.panel{height:calc(100dvh - 122px);max-height:calc(100dvh - 122px)}
 .hero{flex-wrap:nowrap;gap:18px;padding:2px 0 16px}
 .hero-info{flex:1;min-width:0}
-.hero-info .name{font-size:26px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero-info .name{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:26px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .conf{flex:none}
 .conf .ring{width:88px;height:88px}
 .conf .ring svg{width:88px;height:88px}
@@ -393,7 +393,7 @@ label{margin:11px 0 5px}
 #prompts .prompt-card:nth-child(1) textarea,#prompts .prompt-card:nth-child(2) textarea{height:64px;min-height:64px;border-radius:16px;resize:none}
 #manualForm textarea{resize:none}
 @media (max-width:920px){.panel{max-height:none;overflow:visible}}
-@media (max-width:920px){.grid{grid-template-columns:1fr}.head-meta{display:none}.result{min-height:0}.hero-copy{padding-top:44px}.hero-copy h2{font-size:32px}.hero-logo{width:92px;height:92px}.hero-logo canvas.pxlogo{width:64px;height:64px}.hero-info .name{font-size:25px}}
+@media (max-width:920px){.grid{grid-template-columns:1fr}.head-meta{display:none}.result{min-height:0}.hero-copy{padding-top:44px}.hero-copy h2{font-size:32px}.hero-logo{width:92px;height:92px}.hero-logo canvas.pxlogo{width:64px;height:64px}.hero-info .name{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:25px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 @media (max-width:920px){
@@ -434,19 +434,33 @@ label{margin:11px 0 5px}
 #toast{position:fixed;top:22px;left:50%;transform:translateX(-50%) scale(.8);background:#14532d;color:#dcfce7;border:1px solid #22c55e;border-radius:14px;padding:13px 24px;font-weight:700;z-index:120;opacity:0;pointer-events:none;transition:.35s cubic-bezier(.34,1.56,.64,1)}
 #toast.on{opacity:1;transform:translateX(-50%) scale(1)}
 
-.mismatch-badge{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:2px solid #f87171;color:#f87171;font-weight:800;font-size:14px;cursor:help;vertical-align:middle;margin-left:8px}
+.mismatch-badge{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:2px solid #f87171;color:#f87171;font-weight:800;font-size:14px;cursor:help;vertical-align:middle;margin-left:auto;margin-right:10px}
 .confetti{bottom:-14px;top:auto;animation:confUp 2.8s ease-out forwards}
 @keyframes confUp{0%{transform:translateY(0) rotate(0);opacity:1}55%{transform:translateY(-72vh) rotate(420deg)}100%{transform:translateY(-38vh) rotate(720deg);opacity:.85}}
 
 .mismatch-badge{width:26px;height:26px;border-width:2.5px;font-size:18px;font-weight:900;position:relative;background:rgba(248,113,113,.14)}
-.mismatch-badge::after{content:attr(data-tip);position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(-4px);background:#1c1c1e;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:9px 13px;font-size:13px;font-weight:600;white-space:nowrap;opacity:0;pointer-events:none;transition:.22s cubic-bezier(.22,1,.36,1);z-index:90;box-shadow:0 12px 32px rgba(0,0,0,.5)}
+.mismatch-badge::after{display:none;content:attr(data-tip);position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(-4px);background:#1c1c1e;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:9px 13px;font-size:13px;font-weight:600;white-space:nowrap;opacity:0;pointer-events:none;transition:.22s cubic-bezier(.22,1,.36,1);z-index:99999;box-shadow:0 12px 32px rgba(0,0,0,.5)}
 .mismatch-badge:hover::after{opacity:1;transform:translateX(-50%) translateY(0)}
 .mismatch-badge{line-height:1;padding-bottom:2px}
 .mismatch-badge{flex:none;width:26px;height:26px;aspect-ratio:1;display:inline-grid;place-items:center;text-align:center}
-.mismatch-badge{padding-left:1px}
+.mismatch-badge{padding-left:3px}#histList .mismatch-badge{padding-left:1px}.result h2{display:flex;align-items:center}.result h2 .mismatch-badge{margin-left:1em;margin-right:0;z-index:99999}.result h2{overflow:visible;position:relative;z-index:9999}
 #toast.err{background:#7f1d1d;color:#fee2e2;border-color:#f87171}
 .modal{scrollbar-width:thin;scrollbar-color:#444 transparent}.modal::-webkit-scrollbar{width:6px}.modal::-webkit-scrollbar-thumb{background:#444;border-radius:999px}
 @media(max-width:920px){a[href="/admin.html"]{display:none}}
+@media (max-width:920px){
+ .wrap{padding:12px 12px 24px!important;max-width:100vw}
+ header{flex-wrap:wrap;gap:8px}
+ .grid{grid-template-columns:1fr!important;gap:14px;margin-top:14px}
+ .grid>.panel{height:auto!important;max-height:none!important;width:100%}
+ input,textarea{font-size:16px!important}
+ .hero{flex-wrap:wrap;gap:12px}
+ .conf-ring,.conf.ring{margin-left:auto}
+ .rank.row{padding:9px 4px}
+ .modal{width:94vw!important;max-width:94vw}
+ .seg button{padding:10px 6px;font-size:13px}
+}
+@media (max-width:920px){.hist-del{margin-left:auto!important;margin-right:26px;transform:translateX(-14px);display:inline-flex;align-items:center;justify-content:center;line-height:1;padding:0}}
+img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}.pxlogo-img,.logo-mark img{pointer-events:none}
 </style>
 </head>
 <body>
@@ -554,21 +568,9 @@ label{margin:11px 0 5px}
 <div id="listList" style="margin-top:14px"></div>
 <div class="row"><button class="cancel" onclick="document.getElementById('listModal').classList.remove('on')">关闭</button></div>
 </div></div>
-<div class="modal-mask" id="savedModal"><div class="modal" style="max-width:520px">
-<h3>保存模型</h3><p>保存在你自己的浏览器里，不上传服务器。</p>
-<label>API 地址</label><div class="key-row"><input id="saveBaseUrl" placeholder="https://…"><button type="button" class="paste-btn" title="粘贴" onclick="pasteInto('saveBaseUrl')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg></button><button type="button" class="trash-btn" title="删除" onclick="document.getElementById('saveBaseUrl').value=''"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></button></div>
-<label>API Key</label><div class="key-row"><input id="saveApiKey" type="password" placeholder="sk-…（只存浏览器本地）"><button type="button" class="paste-btn" title="显示/隐藏" onclick="const i=document.getElementById('saveApiKey');i.type=i.type==='password'?'text':'password'"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button><button type="button" class="paste-btn" title="粘贴" onclick="pasteInto('saveApiKey')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg></button><button type="button" class="trash-btn" title="删除" onclick="document.getElementById('saveApiKey').value=''"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></button></div>
-<label>模型名</label><div class="key-row"><input id="saveModel" placeholder="模型名"><button type="button" class="ghost" style="height:46px;padding:0 18px;flex:none" onclick="fetchSaveModels()">获取模型</button></div>
-<div id="saveModelList"></div>
-<label>接口格式</label><div class="dd" id="saveFormatDd"></div>
-<label>思考强度</label><div class="dd" id="saveEffortDd"></div>
-<div id="savedList" style="margin-top:14px"></div>
-<button class="go" style="margin-top:16px" onclick="saveCurrentModel()">保存当前模型</button>
-<div class="row"><button class="cancel" onclick="document.getElementById('savedModal').classList.remove('on')">关闭</button></div>
-</div></div>
-<div class="modal-mask" id="histModal"><div class="modal" style="max-width:560px">
+<div class="modal-mask" id="histModal"><div class="modal" style="max-width:560px;height:min(640px,86dvh);display:flex;flex-direction:column">
 <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">检测历史</h3><button class="cancel" style="flex:none;padding:8px 18px;border-radius:999px" onclick="askClearHistory()">清空</button></div><p>保存在你自己的浏览器里，不上传服务器。</p>
-<div id="histList" style="margin-top:14px"></div>
+<div id="histList" style="margin-top:14px;overflow-y:auto;flex:1;min-height:0;padding-right:4px"></div>
 <div class="row"><button class="cancel" onclick="document.getElementById('histModal').classList.remove('on')">关闭</button></div>
 </div></div>
 
@@ -632,7 +634,8 @@ label{margin:11px 0 5px}
   </div>
 </div>
 
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer>
+</script>
 <script src="/brand-logos.js?v=202612270253"></script>
 <script>
 const $=id=>document.getElementById(id);
@@ -931,39 +934,11 @@ function openList(){
    </div>`).join(''):'<p>还没有保存的模型。</p>';
   $('listModal').classList.add('on');
 }
-function openSaved(prefill){
-  if(prefill){$('saveBaseUrl').value=$('baseUrl').value;$('saveApiKey').value=$('apiKey').value;
-    $('saveModel').value=$('model').value;ddValues.saveFormat=ddValues.format;ddValues.saveEffort=ddValues.effort}
-  renderSaved();$('savedModal').classList.add('on')}
-function renderSaved(){
-  const list=lsGet('tanzhen-saved-models',[]);
-  $('savedList').innerHTML=list.length?list.map((m,i)=>`
-   <div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08)">
-     <button class="ghost" style="flex:1;text-align:left" onclick="useSaved(${i})">${esc(m.model)}<br><span style="color:#a3a3a3;font-size:12px">${esc(m.baseUrl)}</span></button>
-     <button class="ghost" onclick="delSaved(${i})">删除</button>
-   </div>`).join(''):'<p>还没有保存的模型。填好地址和模型后点下面保存。</p>';
-}
-function saveCurrentModel(){
-  const baseUrl=$('saveBaseUrl').value.trim(),model=$('saveModel').value.trim();
-  if(!baseUrl||!model)return showErr('请先填写 API 地址和模型名，再保存。');
-  const list=lsGet('tanzhen-saved-models',[]);
-  if(!list.some(m=>m.baseUrl===baseUrl&&m.model===model))list.unshift({baseUrl,model,apiKey:$('saveApiKey').value,format:ddValues.saveFormat||'openai',effort:ddValues.saveEffort||'default',client:ddValues.client,conn});
-  lsSet('tanzhen-saved-models',list.slice(0,30));renderSaved();
-}
 function useSaved(i){
   const m=lsGet('tanzhen-saved-models',[])[i];if(!m)return;
   $('baseUrl').value=m.baseUrl;if(m.model)$('model').value=m.model;if(m.apiKey)$('apiKey').value=m.apiKey;if(m.format)ddValues.format=m.format;
   if(m.conn)setConn(m.conn);
-  $('savedModal').classList.remove('on');refreshGoLabel();
-}
-function delSaved(i){const list=lsGet('tanzhen-saved-models',[]);list.splice(i,1);lsSet('tanzhen-saved-models',list);renderSaved()}
-
-function askClearHistory(){
-  if(!lsGet('tanzhen-history',[]).length){
-    const toast=$('toast');toast.textContent='暂无检测历史';toast.classList.add('err','on');
-    setTimeout(()=>toast.classList.remove('on','err'),2200);return;
-  }
-  $('clearHistModal').classList.add('on');
+  $('listModal').classList.remove('on');refreshGoLabel();
 }
 
 function openHistory(){renderHistory();$('histModal').classList.add('on')}
@@ -978,7 +953,7 @@ function renderHistory(){
      ${match?'':'<span class="mismatch-badge" data-tip="检测到的模型与实际选择的模型不符">!</span>'}<span style="color:#a3a3a3;font-size:13px;flex:none">置信度</span><span style="position:relative;width:64px;height:64px;flex:none">
        <svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="#333" stroke-width="6"/><circle cx="32" cy="32" r="26" fill="none" stroke="${rc}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${off}" transform="rotate(-90 32 32)"/></svg>
        <span style="position:absolute;inset:0;display:grid;place-items:center;font-weight:700;font-size:14px">${esc(h.conf)}</span>
-     </span><span class="mismatch-badge" style="border-color:#888;color:#ccc" data-tip="删除这条" onclick="event.stopPropagation();const l=lsGet('tanzhen-history',[]);l.splice(${i},1);lsSet('tanzhen-history',l);renderHistory()">×</span>
+     </span><span class="mismatch-badge hist-del" style="border-color:#888;color:#ccc;position:static;flex:none;margin-left:8px" data-tip="删除这条" onclick="event.stopPropagation();const l=lsGet('tanzhen-history',[]);l.splice(${i},1);lsSet('tanzhen-history',l);renderHistory()">×</span>
    </button>`}).join(''):'<p>还没有检测历史。</p>';
 }
 function showHistory(i){
@@ -987,7 +962,7 @@ function showHistory(i){
   if(h.analysis){h.analysis.__fromHistory=true;h.analysis.__selected=h.selected;render(h.analysis)}
 }
 function recordHistory(a){
-  const selected=(lastConfig&&lastConfig.model)||$('model').value.trim()||'—';
+  const selected=$('model').value.trim()||(lastConfig&&lastConfig.model)||'—';
   const list=lsGet('tanzhen-history',[]);
   list.unshift({selected,actual:a.prediction_name||'暂不可评分',
     conf:a.probability!=null?(Math.round(a.probability*1000)/10)+'%':'—',
@@ -1000,7 +975,7 @@ function hideErr(){$('errModal').classList.remove('on')}
 
 let loadTimer=null,loadShown=0;
 function setLoadPct(v){loadShown=v;const pc=$('loadPct');if(pc)pc.textContent=v+'%'}
-function setSteps(list,active){
+function setSteps(list,active){document.querySelectorAll('.result h2 .mismatch-badge').forEach(b=>b.remove());
   clearInterval(loadTimer);
   if(active===0)setLoadPct(5);$('emptyBox').style.display='none';$('verdictBox').classList.remove('on');
   $('progressBox').classList.add('on');
@@ -1033,9 +1008,7 @@ function copyPrompt(i,btn){navigator.clipboard.writeText(challenges[i].prompt).t
 /* ---- custom dropdowns + realtime model fetching ---- */
 const ddValues={format:'openai',effort:'default',client:'codex-desktop',saveFormat:'openai',saveEffort:'default',editFormat:'openai'};
 ddValues.saveFormat='openai';ddValues.saveEffort='default';
-makeDd('saveFormatDd','saveFormat',[['openai','OpenAI 兼容'],['responses','Responses'],['anthropic','Anthropic'],['gemini','Gemini']]);
 makeDd('editFormatDd','editFormat',[['openai','OpenAI 兼容'],['responses','Responses'],['anthropic','Anthropic'],['gemini','Gemini']]);
-makeDd('saveEffortDd','saveEffort',[['default','默认'],['low','低'],['medium','中'],['high','高']]);
 
 let relayModels=[];
 function familyOf(name){const n=name.toLowerCase();
@@ -1075,7 +1048,7 @@ makeDd('effortDd','effort',[['default','默认'],['none','关闭'],['low','低']
 
 function renderModelPanel(){
   const q=$('model').value.trim().toLowerCase();
-  const nq=q.replace(/[\s_-]+/g,'');const list=relayModels.filter(m=>!nq||m.toLowerCase().replace(/[\s_-]+/g,'').includes(nq)).slice(0,200);
+  const nq=q.replace(/[\s_\-.]+/g,'');const list=relayModels.filter(m=>!nq||m.toLowerCase().replace(/[\s_\-.]+/g,'').includes(nq)).slice(0,200);
   $('modelPanel').innerHTML=list.length
     ? list.map(m=>`<button type="button" class="dd-item ${m===$('model').value.trim()?'sel':''}" data-m="${esc(m)}"><span class="lg">${logoSvg(familyOf(m),16)}</span><span>${esc(m)}</span>${m===$('model').value.trim()?'<span class="tick">✓</span>':''}</button>`).join('')
     : `<div class="dd-empty">${relayModels.length?'没有匹配的模型，换个关键词试试。':'还没有模型列表：填好地址和 Key，点「获取模型」实时拉取。'}</div>`;
@@ -1234,7 +1207,7 @@ async function retryFailed(){
     }
     failedIdx.forEach((idx,k)=>{if(fresh[k])lastOutputs[idx]=fresh[k]});
     setSteps(['重试失败样本','与参考库比对并排名'],1);
-    const r=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({outputs:lastOutputs,turnstileToken})});
+    const r=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({outputs:lastOutputs,turnstileToken,contribute:adv.contribute,model:(lastConfig&&lastConfig.model)||''})});
     const dd=await r.json().catch(()=>({}));
     if(!r.ok)throw new Error(dd.error||'评分失败');
     render(dd.analysis);
@@ -1248,13 +1221,13 @@ function directEndpoint(base){const b=base.replace(/\/+$/,'');
   return b.endsWith('/chat/completions')?b:b+(b.endsWith('/v1')?'/chat/completions':'/v1/chat/completions')}
 
 
-let turnstileCfg=null,turnstileToken='',turnstileResolve=null,turnstilePass='';
+let turnstileCfg=null,turnstileToken='',turnstileResolve=null,turnstilePass='',turnstilePassAt=0;
 fetch('/api/turnstile-config').then(r=>r.json()).then(d=>turnstileCfg=d).catch(()=>{});
 function closeTurnstile(){$('turnstileModal').classList.remove('on');if(turnstileResolve)turnstileResolve(false);turnstileResolve=null}
 function askTurnstile(){
   return new Promise(resolve=>{
     if(!turnstileCfg||!turnstileCfg.enabled){resolve(true);return}
-    if(turnstilePass){turnstileToken=turnstilePass;resolve(true);return}
+    if(turnstilePass&&Date.now()-turnstilePassAt<9*60*1000){turnstileToken=turnstilePass;resolve(true);return}turnstilePass='';
     turnstileResolve=resolve;turnstileToken='';
     $('turnstileModal').classList.add('on');
     const render=()=>{
@@ -1263,7 +1236,7 @@ function askTurnstile(){
       turnstile.render('#turnstileBox',{sitekey:turnstileCfg.siteKey,theme:'dark',
         callback:async tok=>{turnstileToken=tok;
           try{const r=await fetch('/api/turnstile-pass',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({turnstileToken:tok})});
-            const d=await r.json().catch(()=>({}));if(d.pass){turnstilePass=d.pass;turnstileToken=d.pass}}catch(e){}$('turnstileModal').classList.remove('on');
+            const d=await r.json().catch(()=>({}));if(d.pass){turnstilePass=d.pass;turnstileToken=d.pass;turnstilePassAt=Date.now()}}catch(e){}$('turnstileModal').classList.remove('on');
           if(turnstileResolve)turnstileResolve(true);turnstileResolve=null},
         'error-callback':()=>{showErr('机器人验证加载失败，请刷新重试');closeTurnstile()}});
     };
@@ -1271,11 +1244,13 @@ function askTurnstile(){
   });
 }
 
-async function runApi(){hideDiag();if(!(await askTurnstile()))return;
+let detecting=false;
+async function runApi(){if(detecting)return;detecting=true;try{return await runApiInner()}finally{detecting=false}}
+async function runApiInner(){if(conn==='direct'&&adv.imageMode){showErr('图片模式只在服务器转发时生效。浏览器直连将按普通文本检测，继续吗？请切换连接方式或关闭图片模式。');return}hideDiag();if(!(await askTurnstile()))return;
   hideErr();
   const baseUrl=$('baseUrl').value.trim(),apiKey=$('apiKey').value,model=$('model').value.trim(),
         format=ddValues.format,effort=ddValues.effort,client=ddValues.client;
-  if(!baseUrl||!model)return showErr('请先填写 API 地址和模型名。');
+  if(!baseUrl||!model)return showErr('请先填写 API 地址和模型名。');lastConfig={baseUrl,apiKey,model,format,effort,client};
   if(conn==='direct'&&format!=='openai')return showErr('浏览器直连仅支持 OpenAI 兼容格式；其他格式请切换到“服务器转发”。');
   $('goBtn').disabled=true;ecgLogo();
   const steps=['生成 3 条随机数挑战','向模型发送挑战并收集回答','解析整数序列','与参考库比对并排名'];
@@ -1286,7 +1261,7 @@ async function runApi(){hideDiag();if(!(await askTurnstile()))return;
       setSteps(steps,1);
       const outputs=[];
       for(let i=0;i<(adv.parallel?1:3);i++){
-        const r=await fetch('/api/detect-samples',{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(240000),
+        const r=await fetch('/api/detect-samples',{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(120000),
           body:JSON.stringify({baseUrl,apiKey,model,format,effort,client,count:adv.parallel?3:1,stream:adv.stream,parallel:adv.parallel,relaxed:adv.relaxed,tokenizer:adv.tokenizer,imageMode:adv.imageMode,contribute:adv.contribute,turnstileToken})});
         const d=await r.json().catch(()=>({}));
         if(!r.ok)throw new Error(d.error||'检测失败');
@@ -1294,7 +1269,7 @@ async function runApi(){hideDiag();if(!(await askTurnstile()))return;
         setLoadPct(adv.parallel?80:10+Math.round((i+1)/3*70));
       }
       setSteps(steps,2);setLoadPct(88);
-      const r2=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({outputs,turnstileToken})});
+      const r2=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({outputs,turnstileToken,contribute:adv.contribute,model:(lastConfig&&lastConfig.model)||($('model')?$('model').value:'')})});
       const d2=await r2.json().catch(()=>({}));
       if(!r2.ok)throw new Error(d2.error||'评分失败');
       analysis=d2.analysis;lastOutputs=outputs;setLoadPct(96);
@@ -1317,7 +1292,7 @@ async function runApi(){hideDiag();if(!(await askTurnstile()))return;
         return {text:String(text),expected_count:c.expected_count};
       }));
       setSteps(steps,2);
-      const r=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({outputs,turnstileToken})});
+      const r=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({outputs,turnstileToken,contribute:adv.contribute,model:(lastConfig&&lastConfig.model)||($('model')?$('model').value:'')})});
       const dd=await r.json().catch(()=>({}));
       if(!r.ok)throw new Error(dd.error||'评分失败');
       analysis=dd.analysis;lastOutputs=outputs;
@@ -1331,14 +1306,15 @@ async function runApi(){hideDiag();if(!(await askTurnstile()))return;
   finally{$('goBtn').disabled=false;stopEcg()}
 }
 
-async function runManual(){hideDiag();lastConfig={model:$('manualModel').value.trim()};
+async function runManual(){if(detecting)return;detecting=true;try{return await runManualInner()}finally{detecting=false}}
+async function runManualInner(){hideDiag();lastConfig={model:$('manualModel').value.trim()};
   hideErr();if(!(await askTurnstile()))return;
   const outputs=challenges.map((c,i)=>({text:$('manualOut'+i).value,expected_count:c.expected_count}));
   if(outputs.some(o=>!o.text.trim()))return showErr('请把 3 条回答都粘贴完整再评分。');
   $('manualBtn').disabled=true;
   setSteps(['解析整数序列','与参考库比对并排名'],0);
   try{
-    const r=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({outputs,turnstileToken})});
+    const r=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({outputs,turnstileToken,contribute:adv.contribute,model:(lastConfig&&lastConfig.model)||($('model')?$('model').value:'')})});
     const d=await r.json().catch(()=>({}));
     if(!r.ok)throw new Error(d.error||'评分失败');
     setSteps(['解析整数序列','与参考库比对并排名'],1);
@@ -1351,7 +1327,7 @@ async function runManual(){hideDiag();lastConfig={model:$('manualModel').value.t
 let lastAnalysis=null;
 
 
-function normModel(s){return String(s||'').toLowerCase().replace(/[\s_-]+/g,'')}
+function normModel(s){return String(s||'').toLowerCase().replace(/[\s_\-.]+/g,'')}
 function ringColor(match,pct){
   if(!match)return '#f87171';
   if(pct>=70)return '#4ade80';
@@ -1491,6 +1467,22 @@ function render(a){lastAnalysis=a;a.__incomplete=(a.diagnostics||[]).some(d=>!d.
 }
 
 async function shareResult(){
+  if(!lastAnalysis)return;
+  const rlKey='tanzhen-share-rl-'+lastAnalysis.prediction+'-'+(lastAnalysis.__selected||'')+'-'+(lastAnalysis.probability||0)+'-'+((lastAnalysis.results||[]).map(r=>r.id||r.display_name).join(','));
+  const now=Date.now();let hits=[];try{hits=JSON.parse(localStorage.getItem(rlKey)||'[]')}catch(e){}
+  hits=hits.filter(x=>now-x<60000);
+  if(hits.length>=3){showErr('分享图下载太频繁了，一分钟内最多下载 3 次，请稍后再试。');return}
+  hits.push(now);try{localStorage.setItem(rlKey,JSON.stringify(hits))}catch(e){}
+  if(true){
+    try{
+      const ranking=(lastAnalysis.results||[]).slice(0,8).map(r=>({name:r.display_name||r.id,family:familyOf(r.display_name||r.id)||r.family,familyName:r.family_name||r.family,pct:(r.probability!=null?Math.round(r.probability*1000)/10:0)}));
+      const sel=(lastAnalysis.__selected)||(lastConfig&&lastConfig.model)||'';
+      const r=await fetch('/api/share-image',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ranking,selected:sel,actual:lastAnalysis.prediction,actualName:lastAnalysis.prediction_name,confidence:(lastAnalysis.probability!=null?Math.round(lastAnalysis.probability*1000)/10:0)+'%',match:normModel(sel)===normModel(lastAnalysis.prediction),results:lastAnalysis.results})});
+      const blob=await r.blob();const url=URL.createObjectURL(blob);
+      const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=img.width;c.height=img.height;c.getContext('2d').drawImage(img,0,0);const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='tanzhen-share.png';a.click()};img.src=url;return;
+    }catch(e){showErr('服务器生成分享图失败');return}
+  }
+
   const box=$('verdictBox');if(!box||!lastAnalysis)return;
   box.querySelectorAll('canvas.pxlogo').forEach(cv=>cv.removeAttribute('data-painted'));
   paintPixelLogos(box);
@@ -1556,7 +1548,7 @@ async function shareResult(){
     try{x.drawImage(logoImg,pad+54,H-pad-48,36,36)}catch(e){}
     x.fillStyle='#fff';x.font='700 19px FusionPixel,sans-serif';x.fillText('探真',pad+100,H-pad-30);
     x.fillStyle='rgba(255,255,255,0.65)';x.font='400 15px FusionPixel,sans-serif';
-    x.fillText('dubias.go.altare.global',pad+100,H-pad-12);
+    x.fillText('https://dubias.go.altare.global',pad+100,H-pad-12);
     const sel=lastAnalysis.__selected||(lastConfig&&lastConfig.model)||$('model').value.trim()||'—';
     const act=(lastAnalysis&&lastAnalysis.prediction_name)||'—';
     x.font='700 16px FusionPixel,sans-serif';
@@ -1571,20 +1563,10 @@ async function shareResult(){
     const link=document.createElement('a');const topName=((lastAnalysis&&lastAnalysis.results&&lastAnalysis.results[0]&&lastAnalysis.results[0].display_name)||'result').replace(/[^a-zA-Z0-9._-]/g,'-');
     const now=new Date(),pad2=n=>String(n).padStart(2,'0');
     link.download='tanzhen-'+topName+'-'+now.getFullYear()+pad2(now.getMonth()+1)+pad2(now.getDate())+pad2(now.getHours())+pad2(now.getMinutes())+'.png';
-    link.href=c.toDataURL('image/png');link.click();
+    link.href=c.toDataURL('image/png');try{localStorage.setItem(cacheKey,link.href)}catch(e){}link.click();
   };
   img.onerror=()=>showErr('生成分享图失败，请直接截图');
   img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
-}
-async function runThreeRounds(){
-  const names=[];
-  for(let i=0;i<(adv.parallel?1:3);i++){
-    await runApi();
-    if(lastAnalysis)names.push(lastAnalysis.prediction_name||'暂不可评分');
-  }
-  $('errModalText').textContent='3 轮结果：'+names.join(' / ');
-  document.querySelector('#errModal h3').textContent='多轮汇总';
-  $('errModal').classList.add('on');
 }
 
 function diagHtml(a){
@@ -1606,6 +1588,10 @@ function diagHtml(a){
 }
 function hideDiag(){document.querySelector('.grid').classList.remove('has-diag')}
 const disclaimer=`<p class="disclaimer">说明：这是基于随机数分布的概率排名，<br>置信度是参考库内的闭集相对概率，不包含库外模型，<br>不能作为模型身份的证明。<br>建议多测几轮看结果是否一致。</p>`;
+
+document.addEventListener('mouseover',e=>{const b=e.target.closest&&e.target.closest('.mismatch-badge[data-tip]');if(!b)return;let tip=document.getElementById('floatTip');if(!tip){tip=document.createElement('div');tip.id='floatTip';tip.style.cssText='position:fixed;z-index:2147483647;background:#1c1c1e;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:9px 13px;font-size:13px;font-weight:600;white-space:nowrap;pointer-events:none;box-shadow:0 12px 32px rgba(0,0,0,.5);opacity:0;transition:opacity .18s';document.body.appendChild(tip)}tip.textContent=b.dataset.tip;const r=b.getBoundingClientRect();tip.style.left=(r.left+r.width/2)+'px';tip.style.top=(r.bottom+10)+'px';tip.style.transform='translateX(-50%)';requestAnimationFrame(()=>tip.style.opacity='1')});
+document.addEventListener('mouseout',e=>{if(e.target.closest&&e.target.closest('.mismatch-badge[data-tip]')){const tip=document.getElementById('floatTip');if(tip)tip.style.opacity='0'}});
+document.addEventListener('contextmenu',e=>{if(e.target.tagName==='IMG')e.preventDefault()});document.addEventListener('dragstart',e=>{if(e.target.tagName==='IMG')e.preventDefault()});
 </script>
-<a href="/admin.html" style="position:fixed;right:14px;bottom:10px;color:#555;font-size:12px;z-index:5">管理员预览</a></body>
+</body>
 </html>

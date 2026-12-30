@@ -1,3 +1,4 @@
 node_modules/
 contributions.jsonl
+turnstile-secret.txt
 *.log

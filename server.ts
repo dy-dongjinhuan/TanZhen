@@ -113,7 +113,7 @@ function bodyTooLarge(req: Request): boolean {
 
 const TURNSTILE_SITE_KEY = "0x4AAAAAAHCxne8NIOUgj-KK";
 async function turnstileSecret(): Promise<string> {
-  try { return (await Bun.file("/opt/dubias-neo-app/turnstile-secret.txt").text()).trim(); }
+  const f=process.env.TURNSTILE_SECRET_FILE||join(import.meta.dir,"turnstile-secret.txt"); try { return (await Bun.file(f).text()).trim(); }
   catch { return ""; }
 }
 async function passSignature(secret: string, exp: number): Promise<string> {
@@ -313,14 +313,34 @@ const server = Bun.serve({
         try { const txt = await Bun.file(join(import.meta.dir, "contributions.jsonl")).text(); return json({ count: txt.split("\n").filter(Boolean).length }); }
         catch { return json({ count: 0 }); }
       }
+
+      if (path === "/api/share-image" && req.method === "POST") {
+        const body:any = await req.json().catch(()=>null);
+        const esc=(x:any)=>String(x??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+        const rows=(body?.ranking||[]).slice(0,8);
+        let pixelLogos:any={},siteLogo='';
+        try{const bl=await Bun.file(join(import.meta.dir,'public/brand-logos.js')).text();const i=bl.indexOf('window.PIXEL_LOGOS = ');if(i>=0){const j=bl.indexOf('};',i);pixelLogos=JSON.parse(bl.slice(i+21,j+1));}}catch{}
+        let pixelFont='';try{pixelFont='data:font/woff2;base64,'+Buffer.from(await Bun.file(join(import.meta.dir,'public/pixel.woff2')).arrayBuffer()).toString('base64');}catch{}
+        try{siteLogo='data:image/png;base64,'+Buffer.from(await Bun.file(join(import.meta.dir,'public/logo.png')).arrayBuffer()).toString('base64');}catch{}
+        const W=1000,H=1000;
+        let fog='';for(let i=0;i<26;i++){fog+=`<circle cx="${Math.random()*W}" cy="${Math.random()*H}" r="${80+Math.random()*160}" fill="rgba(255,255,255,0.05)"/>`}
+        let y=336;let items='';
+        rows.forEach((r:any,i:number)=>{const pct=Math.round((r.pct||0)*10)/10;
+          items+=`<text x="94" y="${y}" fill="#888" font-size="24" font-family="FusionPixel,sans-serif">${i+1}</text>${pixelLogos[r.family]?`<image href="${pixelLogos[r.family]}" x="150" y="${y-38}" width="56" height="56"/>`:``}<text x="232" y="${y-6}" fill="#fff" font-size="26" font-family="FusionPixel,sans-serif">${esc(r.name)}</text><text x="232" y="${y+20}" fill="#888" font-size="19" font-family="FusionPixel,sans-serif">${esc(r.familyName||r.family||'')}</text><rect x="232" y="${y+30}" width="560" height="7" rx="3.5" fill="rgba(255,255,255,0.15)"/><rect x="232" y="${y+30}" width="${560*Math.min(1,pct/100)}" height="7" rx="3.5" fill="#3b82f6"/><text x="${W-94}" y="${y+4}" fill="#fff" font-size="26" text-anchor="end" font-family="FusionPixel,sans-serif">${pct}%</text>`;y+=68;});
+        const match=body?.match;
+        const ringC=2*Math.PI*52, ringP=Math.min(1,(parseFloat(body?.confidence)||0)/100);
+        const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs><filter id="fogblur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="60"/></filter><style>@font-face{font-family:FusionPixel;src:url(${pixelFont}) format("woff2")}text{font-family:FusionPixel,sans-serif}</style><radialGradient id="fog"><stop offset="0%" stop-color="rgba(215,225,240,0.16)"/><stop offset="100%" stop-color="rgba(210,220,235,0)"/></radialGradient></defs><rect width="${W}" height="${H}" fill="#050505"/><g filter="url(#fogblur)">${fog.replaceAll('fill="rgba(255,255,255,0.05)"','fill="url(#fog)"')}</g><rect x="54" y="54" width="${W-108}" height="${H-108}" rx="28" fill="rgba(30,32,38,0.42)" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/><text x="94" y="120" fill="#fff" font-size="30" font-weight="bold" font-family="FusionPixel,sans-serif">检测结果</text>${pixelLogos[rows[0]?.family]?`<image href="${pixelLogos[rows[0].family]}" x="94" y="128" width="110" height="110"/>`:``}<text x="230" y="185" fill="#fff" font-size="44" font-weight="bold" font-family="FusionPixel,sans-serif">${esc(body?.actualName||body?.actual||'')}</text><text x="230" y="225" fill="#aaa" font-size="22" font-family="FusionPixel,sans-serif">库内校准排名</text><circle cx="${W-170}" cy="165" r="52" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="9"/><circle cx="${W-170}" cy="165" r="52" fill="none" stroke="${match?'#4ade80':'#f87171'}" stroke-width="9" stroke-dasharray="${ringC*ringP} ${ringC}" transform="rotate(-90 ${W-170} 165)" stroke-linecap="round"/><text x="${W-170}" y="175" fill="#fff" font-size="26" text-anchor="middle" font-family="FusionPixel,sans-serif">${esc(body?.confidence||'')}</text>${match?`<g><rect x="${W/2-190}" y="238" width="380" height="34" rx="17" fill="#14532d" stroke="#4ade80"/><text x="${W/2}" y="261" fill="#fff" font-size="17" text-anchor="middle" font-family="FusionPixel,sans-serif">检测到的模型与实际选择的模型相符</text></g>`:`<g><rect x="${W/2-190}" y="238" width="380" height="34" rx="17" fill="#7f1d1d" stroke="#f87171"/><circle cx="${W/2-160}" cy="255" r="13" fill="none" stroke="#f87171" stroke-width="2.5"/><text x="${W/2-160}" y="262" fill="#f87171" font-size="18" font-weight="bold" text-anchor="middle" font-family="FusionPixel,sans-serif">!</text><text x="${W/2+14}" y="261" fill="#fff" font-size="17" text-anchor="middle" font-family="FusionPixel,sans-serif">检测到的模型与选择的模型不符</text></g>`}${items}${siteLogo?`<image href="${siteLogo}" x="94" y="${H-118}" width="52" height="52"/>`:``}<text x="145" y="${H-95}" fill="#fff" font-size="24" font-weight="bold" font-family="FusionPixel,sans-serif">探真</text><text x="145" y="${H-62}" fill="rgba(255,255,255,0.65)" font-size="19" font-family="FusionPixel,sans-serif">https://dubias.go.altare.global</text><text x="${W-94}" y="${H-95}" fill="#4ade80" font-size="20" text-anchor="end" font-family="FusionPixel,sans-serif">选择的模型：${esc(body?.selected||'')}</text><text x="${W-94}" y="${H-62}" fill="${match?'#4ade80':'#f87171'}" font-size="20" text-anchor="end" font-family="FusionPixel,sans-serif">实际模型：${esc(body?.actualName||body?.actual||'')}</text></svg>`
+        return new Response(svg,{headers:{"Content-Type":"image/svg+xml","Cache-Control":"no-store"}});
+      }
       if (path.startsWith("/api/")) return json({ error: "not found" }, 404);
 
       // Static frontend
+      if(path==="/admin.html")return new Response("Not Found",{status:404});
       const filePath = path === "/" ? join(PUBLIC_DIR, "index.html") : join(PUBLIC_DIR, path.replace(/^\/+/, ""));
       if (!filePath.startsWith(PUBLIC_DIR)) return new Response("forbidden", { status: 403 });
       const file = Bun.file(filePath);
       if (await file.exists()) return new Response(file, { headers: { "Cache-Control": "no-store" } });
-      return new Response(Bun.file(join(PUBLIC_DIR, "index.html")), { headers: { "Cache-Control": "no-store" } });
+      return new Response("Not Found", { status: 404 });
     } catch (e: any) {
       console.error("[dubias-neo] error:", sanitize(e?.message));
       return json({ error: sanitize(e?.message) }, 500);
